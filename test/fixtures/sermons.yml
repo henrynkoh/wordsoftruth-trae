@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  source_url: MyString
+  content: MyText
+  processed: false
+  status: MyString
+
+two:
+  title: MyString
+  source_url: MyString
+  content: MyText
+  processed: false
+  status: MyString

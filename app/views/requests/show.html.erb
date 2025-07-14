@@ -1,0 +1,59 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="mb-6">
+    <%= link_to "← Back to Requests", requests_path, class: "text-blue-500 hover:text-blue-700" %>
+  </div>
+  
+  <div class="bg-white shadow-md rounded-lg overflow-hidden p-6">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="font-bold text-3xl"><%= @request.title %></h1>
+      <span class="px-3 py-1 inline-flex text-sm leading-5 font-semibold rounded-full 
+        <%= case @request.status
+            when 'pending' then 'bg-yellow-100 text-yellow-800'
+            when 'approved' then 'bg-green-100 text-green-800'
+            when 'rejected' then 'bg-red-100 text-red-800'
+            when 'completed' then 'bg-blue-100 text-blue-800'
+            end %>"
+      >
+        <%= @request.status.capitalize %>
+      </span>
+    </div>
+    
+    <div class="mb-6">
+      <h2 class="text-lg font-semibold mb-2">Description</h2>
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <p class="text-gray-700 whitespace-pre-line"><%= @request.description %></p>
+      </div>
+    </div>
+    
+    <div class="mb-6">
+      <h2 class="text-lg font-semibold mb-2">Source URL</h2>
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <a href="<%= @request.source_url %>" target="_blank" class="text-blue-500 hover:text-blue-700 break-all">
+          <%= @request.source_url %>
+        </a>
+      </div>
+    </div>
+    
+    <div class="mb-6">
+      <h2 class="text-lg font-semibold mb-2">Request Information</h2>
+      <div class="bg-gray-50 p-4 rounded-lg">
+        <p class="text-gray-700"><strong>Requested by:</strong> <%= @request.user.name %></p>
+        <p class="text-gray-700"><strong>Created at:</strong> <%= @request.created_at.strftime("%B %d, %Y at %I:%M %p") %></p>
+        <p class="text-gray-700"><strong>Last updated:</strong> <%= @request.updated_at.strftime("%B %d, %Y at %I:%M %p") %></p>
+      </div>
+    </div>
+    
+    <div class="flex space-x-4">
+      <%= link_to "Edit Request", edit_request_path(@request), class: "bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" %>
+      
+      <% if current_user&.admin? && @request.status == 'pending' %>
+        <%= button_to "Approve", request_path(@request, request: { status: 'approved' }), method: :patch, class: "bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded" %>
+        <%= button_to "Reject", request_path(@request, request: { status: 'rejected' }), method: :patch, class: "bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded" %>
+      <% end %>
+      
+      <% if current_user&.admin? && @request.status == 'approved' %>
+        <%= button_to "Mark as Completed", request_path(@request, request: { status: 'completed' }), method: :patch, class: "bg-purple-500 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded" %>
+      <% end %>
+    </div>
+  </div>
+</div>

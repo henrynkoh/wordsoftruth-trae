@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  description: MyText
+  background_color: MyString
+  text_color: MyString
+  font_family: MyString
+  active: false
+
+two:
+  name: MyString
+  description: MyText
+  background_color: MyString
+  text_color: MyString
+  font_family: MyString
+  active: false

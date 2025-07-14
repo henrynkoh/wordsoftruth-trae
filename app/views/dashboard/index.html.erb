@@ -1,0 +1,39 @@
+<div class="flex flex-col items-center justify-center min-h-[60vh] text-center animate-fade-in" data-controller="hello">
+  <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-4">Welcome to <span class="text-blue-600">Words of Truth</span></h1>
+  <p class="text-lg md:text-2xl text-gray-600 mb-8 max-w-2xl">A modern platform for managing, sharing, and discovering sermons, videos, and spiritual resources. Built for communities, churches, and seekers.</p>
+  <div class="flex flex-col md:flex-row gap-4 mb-10">
+    <a href="<%= sermons_path %>" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold shadow transition">Browse Sermons</a>
+    <a href="<%= videos_path %>" class="bg-white border border-blue-600 text-blue-600 hover:bg-blue-50 px-6 py-3 rounded-lg font-semibold shadow transition">Watch Videos</a>
+    <a href="<%= requests_path %>" class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-6 py-3 rounded-lg font-semibold shadow transition">Request a Sermon</a>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8 w-full max-w-4xl">
+    <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center">
+      <svg class="w-10 h-10 text-blue-500 mb-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20l9-5-9-5-9 5 9 5z"/><path d="M12 12V4l9 5-9 5-9-5 9-5z"/></svg>
+      <h3 class="font-bold text-lg mb-2">Sermon Library</h3>
+      <p class="text-gray-500">Access a curated collection of sermons and spiritual talks.</p>
+    </div>
+    <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center">
+      <svg class="w-10 h-10 text-green-500 mb-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      <h3 class="font-bold text-lg mb-2">Video Content</h3>
+      <p class="text-gray-500">Watch and share inspirational videos and teachings.</p>
+    </div>
+    <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center">
+      <svg class="w-10 h-10 text-yellow-500 mb-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7 10h.01"/><path d="M7 14h.01"/><path d="M10 14h4"/></svg>
+      <h3 class="font-bold text-lg mb-2">Community Requests</h3>
+      <p class="text-gray-500">Submit and fulfill requests for new topics and sermons.</p>
+    </div>
+  </div>
+</div>
+<script>
+  // Simple fade-in animation for the hero section
+  document.addEventListener('DOMContentLoaded', function() {
+    const hero = document.querySelector('.animate-fade-in');
+    if (hero) {
+      hero.style.opacity = 0;
+      setTimeout(() => {
+        hero.style.transition = 'opacity 1.2s';
+        hero.style.opacity = 1;
+      }, 100);
+    }
+  });
+</script>

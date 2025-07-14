@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  email: user1@example.com
+  name: User One
+  password_digest: password1
+  role: admin
+
+two:
+  email: user2@example.com
+  name: User Two
+  password_digest: password2
+  role: user
+
+admin:
+  email: admin@example.com
+  name: Admin User
+  password_digest: adminpassword
+  role: admin
+
+viewer:
+  email: viewer@example.com
+  name: Viewer User
+  password_digest: viewerpassword
+  role: viewer
